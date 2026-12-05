@@ -14,13 +14,13 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 8 projects, 2 web platforms, 1 app, 3 hackathons.">
+  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 9 projects, 2 web platforms, 1 app, 4 hackathons.">
   <meta property="og:site_name" content="Iana Notebook">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Iana Grytsenko · SDET, AI testing and evaluation">
   <meta name="twitter:description" content="SDET with a background in test automation, infrastructure, and CI/CD. Building AI-powered products, exploring agentic systems, and bringing engineering discipline to AI testing and evaluation.">
   <meta name="twitter:image" content="https://janagrit.github.io/images/og.jpg?v=4">
-  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 8 projects, 2 web platforms, 1 app, 3 hackathons.">
+  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 9 projects, 2 web platforms, 1 app, 4 hackathons.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f2e9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1815" media="(prefers-color-scheme: dark)">
@@ -269,14 +269,36 @@
     <p class="sec-sub">Things I built or helped build. Each one has two sides: what it does, and how I made sure it does it.</p>
 
     <div class="tabs" role="group" aria-label="Filter projects">
-      <button type="button" data-cat="all" aria-pressed="true"><b>8</b><span>All</span></button>
+      <button type="button" data-cat="all" aria-pressed="true"><b>9</b><span>All</span></button>
       <button type="button" data-cat="web" aria-pressed="false"><b>2</b><span>Web platforms</span></button>
       <button type="button" data-cat="app" aria-pressed="false"><b>1</b><span>Apps</span></button>
-      <button type="button" data-cat="hackathon" aria-pressed="false"><b>3</b><span>Hackathons</span></button>
+      <button type="button" data-cat="hackathon" aria-pressed="false"><b>4</b><span>Hackathons</span></button>
       <button type="button" data-cat="oss" aria-pressed="false"><b>2</b><span>Open source</span></button>
     </div>
 
       <div class="grid">
+      <article class="project" data-cat="hackathon" aria-labelledby="p9">
+        <div class="media" aria-hidden="true"><img src="images/coi-checker.jpg" width="1280" height="800" alt="COI Checker: a synthetic certificate marked DEFICIENT, with a pass or fail status, a quoted certificate line and a contract clause for each requirement"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Agents of Risk · NYC</span></div>
+        <h3 class="c-title"><button type="button" id="p9" data-detail aria-haspopup="dialog">COI Checker</button></h3>
+        <p class="p-kind">Insurance AI · hackathon</p>
+        <div class="p-detail" hidden>
+          <p class="p-line">An AI agent that reviews certificates of insurance, policy details and endorsements for brokers and MGAs against a contract's insurance requirements, and won't call a certificate "compliant" unless the required endorsement is actually there.</p>
+          <dl class="facts"><dt>Problem</dt><dd>A certificate can tick the "additional insured" box with no endorsement behind it, and a quick review passes it as compliant.</dd><dt>My role</dt><dd>Adversarial testing: whether the agent approves a certificate when the required endorsement evidence is missing. Team project with Allyn Alford at Agents of Risk, the Insurance AI Build &amp; Pitch in New York, December 2026.</dd><dt>Limits</dt><dd>Demo on synthetic certificates only. They were written by the same author as the offline parser, so the offline results are optimistic, and the "before" baseline is a scripted stand-in, not an LLM.</dd></dl>
+          <div class="switch" role="group" aria-label="Show"><button type="button" data-side="build" aria-pressed="true">The build</button><button type="button" data-side="break" aria-pressed="false">How I tried to break it</button></div>
+          <div class="side" data-side="build"><ul>
+            <li>Gemini reads an ACORD 25-style certificate and extracts its fields. The compliance rules are plain code, not the model, so the same certificate always gets the same verdict.</li>
+            <li>Checks limits, dates, the certificate holder, additional insured, waiver of subrogation and primary and non-contributory wording against the contract. Each finding quotes the certificate line and cites the contract clause.</li>
+            <li>Returns Compliant, Deficient or Needs info, with a next action for each gap and a drafted request to the vendor's broker, which it never sends.</li>
+          </ul></div>
+          <div class="side" data-side="break" hidden><ul>
+            <li>Ten synthetic certificates, eight with 13 planted defects: low limits, an expired policy, a wrong certificate holder, an additional insured box marked Y with no endorsement forms, a missing waiver and missing workers' compensation.</li>
+            <li>Before and after: the baseline caught 4 of 13 defects and passed 6 of 8 flawed certificates as OK. The agent caught 13 of 13, passed none, and flagged nothing on the two clean ones.</li>
+            <li>"Run twice" checks that two runs give the same result fingerprint, and every LLM call is tested and traced with PRISM by Block Convey.</li>
+          </ul></div>
+          <p class="stack">Node.js · JavaScript · Gemini · PRISM by Block Convey · Render</p>
+          <div class="links"><a href="https://coi-checker.onrender.com" target="_blank" rel="noopener">Open the demo ↗</a></div>
+        </div>
+      </article>
       <article class="project" data-cat="hackathon" aria-labelledby="p8">
         <div class="media" aria-hidden="true"><img src="images/agentproof.jpg" width="1280" height="800" alt="AgentProof Audit and Replay Viewer: 3-model Gemini 4 verification pipeline catching 25 of 25 false success claims across browser checkout and live Shopify"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Gemini 4 · NYC</span></div>
         <h3 class="c-title"><button type="button" id="p8" data-detail aria-haspopup="dialog">AgentProof</button></h3>
