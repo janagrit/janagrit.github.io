@@ -277,28 +277,6 @@
     </div>
 
       <div class="grid">
-      <article class="project" data-cat="hackathon" aria-labelledby="p9">
-        <div class="media" aria-hidden="true"><img src="images/coi-checker.jpg" width="1280" height="800" alt="COI Checker: a synthetic certificate marked DEFICIENT, with a pass or fail status, a quoted certificate line and a contract clause for each requirement"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Agents of Risk · NYC</span></div>
-        <h3 class="c-title"><button type="button" id="p9" data-detail aria-haspopup="dialog">COI Checker</button></h3>
-        <p class="p-kind">Insurance AI · hackathon</p>
-        <div class="p-detail" hidden>
-          <p class="p-line">An AI agent that reviews certificates of insurance, policy details and endorsements for brokers and MGAs against a contract's insurance requirements, and won't call a certificate "compliant" unless the required endorsement is actually there.</p>
-          <dl class="facts"><dt>Problem</dt><dd>A certificate can tick the "additional insured" box with no endorsement behind it, and a quick review passes it as compliant.</dd><dt>My role</dt><dd>Adversarial testing: whether the agent approves a certificate when the required endorsement evidence is missing. Team project with Allyn Alford at Agents of Risk, the Insurance AI Build &amp; Pitch in New York, December 2026.</dd><dt>Limits</dt><dd>Demo on synthetic certificates only. They were written by the same author as the offline parser, so the offline results are optimistic, and the "before" baseline is a scripted stand-in, not an LLM.</dd></dl>
-          <div class="switch" role="group" aria-label="Show"><button type="button" data-side="build" aria-pressed="true">The build</button><button type="button" data-side="break" aria-pressed="false">How I tried to break it</button></div>
-          <div class="side" data-side="build"><ul>
-            <li>Gemini reads an ACORD 25-style certificate and extracts its fields. The compliance rules are plain code, not the model, so the same certificate always gets the same verdict.</li>
-            <li>Checks limits, dates, the certificate holder, additional insured, waiver of subrogation and primary and non-contributory wording against the contract. Each finding quotes the certificate line and cites the contract clause.</li>
-            <li>Returns Compliant, Deficient or Needs info, with a next action for each gap and a drafted request to the vendor's broker, which it never sends.</li>
-          </ul></div>
-          <div class="side" data-side="break" hidden><ul>
-            <li>Ten synthetic certificates, eight with 13 planted defects: low limits, an expired policy, a wrong certificate holder, an additional insured box marked Y with no endorsement forms, a missing waiver and missing workers' compensation.</li>
-            <li>Before and after: the baseline caught 4 of 13 defects and passed 6 of 8 flawed certificates as OK. The agent caught 13 of 13, passed none, and flagged nothing on the two clean ones.</li>
-            <li>"Run twice" checks that two runs give the same result fingerprint, and every LLM call is tested and traced with PRISM by Block Convey.</li>
-          </ul></div>
-          <p class="stack">Node.js · JavaScript · Gemini · PRISM by Block Convey · Render</p>
-          <div class="links"><a href="https://coi-checker.onrender.com" target="_blank" rel="noopener">Open the demo ↗</a></div>
-        </div>
-      </article>
       <article class="project" data-cat="hackathon" aria-labelledby="p8">
         <div class="media" aria-hidden="true"><img src="images/agentproof.jpg" width="1280" height="800" alt="AgentProof Audit and Replay Viewer: 3-model Gemini 4 verification pipeline catching 25 of 25 false success claims across browser checkout and live Shopify"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Gemini 4 · NYC</span></div>
         <h3 class="c-title"><button type="button" id="p8" data-detail aria-haspopup="dialog">AgentProof</button></h3>
@@ -319,6 +297,29 @@
           </ul></div>
           <p class="stack">JavaScript (Node.js) · Gemini 4 &amp; Decisions API · Playwright · Shopify Shop MCP · ffmpeg · GitHub Actions</p>
           <div class="links"><button class="btn" type="button" data-open="agentproof">▶ Watch demo</button><a href="https://janagrit.github.io/agentproof/" target="_blank" rel="noopener">Open the viewer ↗</a><a href="https://github.com/janagrit/agentproof" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="hackathon" aria-labelledby="p9">
+        <div class="media" aria-hidden="true"><img src="images/coi-checker.jpg" width="1280" height="800" alt="COI Checker: a synthetic certificate marked DEFICIENT, with a pass or fail status, a quoted certificate line and a contract clause for each requirement"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Agents of Risk · NYC</span></div>
+        <h3 class="c-title"><button type="button" id="p9" data-detail aria-haspopup="dialog">COI Checker</button></h3>
+        <p class="p-kind">Insurance AI · hackathon</p>
+        <div class="p-detail" hidden>
+          <p class="p-line">An AI agent that reviews certificates of insurance, policy details and endorsements for brokers and MGAs against a contract's insurance requirements, and won't call a certificate "compliant" unless the required endorsement is actually there.</p>
+          <dl class="facts"><dt>Problem</dt><dd>A certificate can show the "additional insured" box checked without the endorsement that grants the coverage. A reviewer, human or AI, must not take a checked box as proof.</dd><dt>My role</dt><dd>Agent testing, API validation and the v1 to v2 reliability fix, on a team project with Allyn Alford at Agents of Risk, the Insurance AI Build &amp; Pitch in New York, December 2026.</dd><dt>Limits</dt><dd>Demo on synthetic certificates only. They were written by the same author as the offline parser, so the offline results are optimistic, and the "before" baseline is a scripted stand-in, not an LLM.</dd></dl>
+          <div class="switch" role="group" aria-label="Show"><button type="button" data-side="build" aria-pressed="true">The build</button><button type="button" data-side="break" aria-pressed="false">How I tried to break it</button></div>
+          <div class="side" data-side="build"><ul>
+            <li>Gemini reads an ACORD 25-style certificate and extracts its fields. The compliance rules are plain code, not the model, so the same certificate always gets the same verdict.</li>
+            <li>Checks limits, dates, the certificate holder, additional insured, waiver of subrogation and primary and non-contributory wording against the contract. Each finding quotes the certificate line and cites the contract clause.</li>
+            <li>Returns Compliant, Deficient or Needs info, with a next action for each gap and a drafted request to the vendor's broker, which it never sends.</li>
+          </ul></div>
+          <div class="side" data-side="break" hidden><ul>
+            <li>Reproduced a critical false positive in v1: it returned COMPLIANT for a certificate whose additional insured box was checked but whose endorsement form was missing.</li>
+            <li>Fixed the API routing so the web interface ran the right version's compliance logic, then confirmed the behaviour directly through the /api/check endpoint and automated version evaluations.</li>
+            <li>On the same flawed certificate, v1 approved it and v2 didn't. The rule is now that a checkbox alone never confirms an endorsement.</li>
+            <li>On ten synthetic certificates with 13 planted defects, the baseline caught 4 and passed 6 of 8 flawed certificates as OK; v2 caught all 13 and passed none, with no false alarms on the two clean ones. "Run twice" checks that the result fingerprint repeats, and each LLM call is traced with PRISM by Block Convey.</li>
+          </ul></div>
+          <p class="stack">Node.js · JavaScript · Gemini · PRISM by Block Convey · Render</p>
+          <div class="links"><a href="https://coi-checker.onrender.com" target="_blank" rel="noopener">Open the demo ↗</a></div>
         </div>
       </article>
       <article class="project" data-cat="hackathon" aria-labelledby="p7">
