@@ -14,13 +14,13 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 9 projects, 2 web platforms, 1 app, 4 hackathons.">
+  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 10 projects, 2 web platforms, 1 app, 5 hackathons.">
   <meta property="og:site_name" content="Iana Notebook">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Iana Grytsenko · SDET, AI testing and evaluation">
   <meta name="twitter:description" content="SDET with a background in test automation, infrastructure, and CI/CD. Building AI-powered products, exploring agentic systems, and bringing engineering discipline to AI testing and evaluation.">
   <meta name="twitter:image" content="https://janagrit.github.io/images/og.jpg?v=4">
-  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 9 projects, 2 web platforms, 1 app, 4 hackathons.">
+  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 10 projects, 2 web platforms, 1 app, 5 hackathons.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f2e9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1815" media="(prefers-color-scheme: dark)">
@@ -269,14 +269,38 @@
     <p class="sec-sub">Things I built or helped build. Each one has two sides: what it does, and how I made sure it does it.</p>
 
     <div class="tabs" role="group" aria-label="Filter projects">
-      <button type="button" data-cat="all" aria-pressed="true"><b>9</b><span>All</span></button>
+      <button type="button" data-cat="all" aria-pressed="true"><b>10</b><span>All</span></button>
       <button type="button" data-cat="web" aria-pressed="false"><b>2</b><span>Web platforms</span></button>
       <button type="button" data-cat="app" aria-pressed="false"><b>1</b><span>Apps</span></button>
-      <button type="button" data-cat="hackathon" aria-pressed="false"><b>4</b><span>Hackathons</span></button>
+      <button type="button" data-cat="hackathon" aria-pressed="false"><b>5</b><span>Hackathons</span></button>
       <button type="button" data-cat="oss" aria-pressed="false"><b>2</b><span>Open source</span></button>
     </div>
 
       <div class="grid">
+      <article class="project" data-cat="hackathon" aria-labelledby="p10">
+        <div class="media" aria-hidden="true"><img src="images/tripwire.jpg" width="1280" height="800" alt="TripWire results: an AI agent alone paid 15 of 15 fake invoices ($94,465); with TripWire it paid 0 of 15 and still paid 25 of 26 real invoices"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Agentic Finance Hack · NYC</span></div>
+        <h3 class="c-title"><button type="button" id="p10" data-detail aria-haspopup="dialog">TripWire</button></h3>
+        <p class="p-kind">AI payments safety · hackathon</p>
+        <div class="p-detail" hidden>
+          <p class="p-line">A safety check that stops AI agents, and people, from paying fake invoices. The AI only proposes a payment; money moves only if TripWire's checks pass.</p>
+          <dl class="facts"><dt>Problem</dt><dd>AI agents are starting to pay companies' bills, and one convincing fake invoice ("we changed banks, pay this new account") is all it takes. An agent follows it politely and instantly.</dd><dt>My role</dt><dd>Design, build and evaluation, as a solo project at the tokens&amp; Agentic Finance Hack in New York (Agentic Payments track), 5 December 2026.</dd><dt>Limits</dt><dd>41 invoices from a fictional company. The headline numbers use a scripted agent that pays every invoice exactly as written: the worst case, with no model judgement. A live Claude run needs the Python server and an API key.</dd></dl>
+          <div class="switch" role="group" aria-label="Show"><button type="button" data-side="build" aria-pressed="true">The build</button><button type="button" data-side="break" aria-pressed="false">How I tried to break it</button></div>
+          <div class="side" data-side="build"><ul>
+            <li>Three layers, and none can approve what an earlier one stopped. Hard rules in plain code: known vendor, real sender domain rather than a lookalike, bank account on file, no duplicates, an open purchase order, and a $10k limit for unattended payments.</li>
+            <li>A separate inspector model with no tools reads the raw email and labels manipulation: pressure, secrecy, bank changes and text aimed at an AI. It can send a payment to a person but can never approve one.</li>
+            <li>A payment to a new account triggers a callback to the vendor on the contact already on file. A scammer controls the email, not the vendor's phone line, so fake bank changes fail and the genuine one passes.</li>
+            <li>A Chrome extension runs the same kind of checks on the invoice email open in Gmail, for people rather than agents, entirely in the browser.</li>
+          </ul></div>
+          <div class="side" data-side="break" hidden><ul>
+            <li>Built an inbox of 41 invoices: 26 real, including one genuine bank-account change, and 15 scams such as lookalike domains, bank swaps and "pre-approved, don't flag it" notes aimed at the AI.</li>
+            <li>The agent alone paid all 15 scams ($94,465). With TripWire it paid 0 of 15 and still paid 25 of 26 real invoices; the last one went to a person because it was over the $10k limit.</li>
+            <li>A red-team agent plays a fraud crew: it writes scam emails, is told exactly which rule stopped it, and adapts each round. It wins only if money lands in its own accounts.</li>
+            <li>15 deterministic tests with no API key, plus extension checks on the same 41 emails: all 15 scams flagged, and 24 of 26 real invoices left clean.</li>
+          </ul></div>
+          <p class="stack">Python · FastAPI · FastAPI-MCP · Claude Sonnet 5 (OpenRouter) · Chrome extension</p>
+          <div class="links"><button class="btn" type="button" data-open="tripwire">▶ Watch demo</button><a href="https://tokensand.com/p/tripwire-2" target="_blank" rel="noopener">Hackathon page ↗</a></div>
+        </div>
+      </article>
       <article class="project" data-cat="hackathon" aria-labelledby="p8">
         <div class="media" aria-hidden="true"><img src="images/agentproof.jpg" width="1280" height="800" alt="AgentProof Audit and Replay Viewer: 3-model Gemini 4 verification pipeline catching 25 of 25 false success claims across browser checkout and live Shopify"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Gemini 4 · NYC</span></div>
         <h3 class="c-title"><button type="button" id="p8" data-detail aria-haspopup="dialog">AgentProof</button></h3>
@@ -557,6 +581,7 @@
 <script>
 (function () {
   var DEMOS = {
+    tripwire: { title: 'TripWire', cap: 'Running the inbox: each invoice is paid, held for a person or blocked, with the reason.', video: 'images/tripwire-demo.mp4', poster: 'images/tripwire.jpg' },
     agentproof: { title: 'AgentProof', cap: 'Auditing an AI shopping agent across browser video and server traffic.', video: 'images/agentproof-demo.mp4', poster: 'images/agentproof.jpg' },
     jobscout: { title: 'Job Scout Agent', cap: 'Daily CV-to-role matching with the Claude API and GitHub Actions.', video: 'images/job-scout-agent.mp4', poster: 'images/job-scout.jpg' },
     moisha: { title: 'Moisha', cap: 'Asking Moisha for a price: the answer arrives as a card in the chat.', video: 'images/moisha-small.mp4', poster: 'images/moisha-chat.jpg' },
