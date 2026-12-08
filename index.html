@@ -14,13 +14,13 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 10 projects, 2 web platforms, 1 app, 5 hackathons.">
+  <meta property="og:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 11 projects, 2 web platforms, 1 app, 6 hackathons.">
   <meta property="og:site_name" content="Iana Notebook">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Iana Grytsenko · SDET, AI testing and evaluation">
   <meta name="twitter:description" content="SDET with a background in test automation, infrastructure, and CI/CD. Building AI-powered products, exploring agentic systems, and bringing engineering discipline to AI testing and evaluation.">
   <meta name="twitter:image" content="https://janagrit.github.io/images/og.jpg?v=4">
-  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 10 projects, 2 web platforms, 1 app, 5 hackathons.">
+  <meta name="twitter:image:alt" content="Iana Grytsenko, New York, NY. SDET building AI-powered products and testing them. 11 projects, 2 web platforms, 1 app, 6 hackathons.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f2e9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1815" media="(prefers-color-scheme: dark)">
@@ -269,10 +269,10 @@
     <p class="sec-sub">Things I built or helped build. Each one has two sides: what it does, and how I made sure it does it.</p>
 
     <div class="tabs" role="group" aria-label="Filter projects">
-      <button type="button" data-cat="all" aria-pressed="true"><b>10</b><span>All</span></button>
+      <button type="button" data-cat="all" aria-pressed="true"><b>11</b><span>All</span></button>
       <button type="button" data-cat="web" aria-pressed="false"><b>2</b><span>Web platforms</span></button>
       <button type="button" data-cat="app" aria-pressed="false"><b>1</b><span>Apps</span></button>
-      <button type="button" data-cat="hackathon" aria-pressed="false"><b>5</b><span>Hackathons</span></button>
+      <button type="button" data-cat="hackathon" aria-pressed="false"><b>6</b><span>Hackathons</span></button>
       <button type="button" data-cat="oss" aria-pressed="false"><b>2</b><span>Open source</span></button>
     </div>
 
@@ -299,6 +299,28 @@
           </ul></div>
           <p class="stack">Python · FastAPI · FastAPI-MCP · Claude Sonnet 5 (OpenRouter) · Chrome extension</p>
           <div class="links"><button class="btn" type="button" data-open="tripwire">▶ Watch demo</button><a href="https://tokensand.com/p/tripwire-2" target="_blank" rel="noopener">Hackathon page ↗</a></div>
+        </div>
+      </article>
+      <article class="project" data-cat="hackathon" aria-labelledby="p11">
+        <div class="media" aria-hidden="true"><img src="images/controls-studio.jpg" width="1280" height="800" alt="Controls Assessment Studio dashboard for a fictional firm against MiFID II RTS 6: 11 of 19 obligations covered, 3 of 14 tests effective, design maturity 3.8 of 5, and testing findings with links to evidence"><span class="chain" style="top:10px;bottom:auto" aria-hidden="true">Agentic Finance Hack · NYC</span></div>
+        <h3 class="c-title"><button type="button" id="p11" data-detail aria-haspopup="dialog">Controls Assessment Studio</button></h3>
+        <p class="p-kind">RegTech · team hackathon</p>
+        <div class="p-detail" hidden>
+          <p class="p-line">An AI tool that gets financial firms ready for regulatory audits. It maps a firm's controls to a regulation, finds the gaps and drafts controls to close them, tests each control against its evidence, and writes a report and PDF with a full audit trail.</p>
+          <dl class="facts"><dt>Problem</dt><dd>Preparing for an audit under rules such as MiFID II RTS 6 or SEC Rule 15c3-5 means mapping every obligation to the firm's controls and evidence by hand, and a report that overstates compliance is worse than none.</dd><dt>My role</dt><dd>Test automation and the CI pipeline, a business-logic review of the compliance verdict, architecture input, and helping present, on a team project at the tokens&amp; Agentic Finance Hack in New York, December 2026.</dd><dt>Limits</dt><dd>It prepares a firm for the audit; it never gives the audit opinion. All data is synthetic (a fictional firm), and the engine is private.</dd></dl>
+          <div class="switch" role="group" aria-label="Show"><button type="button" data-side="build" aria-pressed="true">The build</button><button type="button" data-side="break" aria-pressed="false">How I tried to break it</button></div>
+          <div class="side" data-side="build"><ul>
+            <li>The compliance officer loads a control inventory and picks a regulation. Studio maps each obligation to the controls as covered, partially covered or not covered, with a rationale and a confidence score.</li>
+            <li>Two models: one maps the controls and drafts new ones, and a separate model checks every draft independently, round by round, until it passes or hits the round limit.</li>
+            <li>People stay in charge. Studio approves a draft only within the limits the compliance officer set; every other draft goes to the control owner, and the report names who approved each one.</li>
+          </ul></div>
+          <div class="side" data-side="break" hidden><ul>
+            <li>Reviewed the business logic and fixed the cases where the report could claim more than the evidence supported. "Fully compliant" now needs every obligation backed by a test that was performed and passed, and controls that were never tested are listed instead of dropped from the counts.</li>
+            <li>Approvals were all credited to the control owner. Now each one names who made it: the control owner, Studio within its delegated limits, or "not recorded".</li>
+            <li>Auto-approvals were missing from the audit trail, and the run log, report and PDF each filtered events their own way. They now share one rule. Event codes are matched by whole word, so "run.failed" can no longer read as "Run completed".</li>
+            <li>Fixed a bare date showing as the previous day in some time zones and a timestamp of 0 being read as "not set". Wrote Playwright tests for the verdict rules, the audit trail and date handling, and set up GitHub Actions to typecheck, build and test every pull request. Four pull requests merged.</li>
+          </ul></div>
+          <p class="stack">React · TypeScript · Vite · Playwright · GitHub Actions · Neo4j · Cognee · jsPDF</p>
         </div>
       </article>
       <article class="project" data-cat="hackathon" aria-labelledby="p8">
